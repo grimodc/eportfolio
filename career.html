@@ -6,74 +6,255 @@
   <title>Career and Development</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    :root {
+      --career-blue: #1976d2;
+      --career-blue-dark: #125da8;
+      --career-blue-light: #eaf4ff;
+      --career-ink: #263445;
+      --career-muted: #607080;
+      --career-border: #e3eaf1;
+      --career-surface: #ffffff;
+    }
+
     .hero {
       text-align: center;
-      padding: 4em 1em;
+      padding: 3.5em 1.25em;
       background: linear-gradient(135deg, #1976d2, #63a4ff);
       color: white;
       border-radius: 12px;
-      margin-bottom: 3em;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      margin-bottom: 2.5em;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.12);
     }
+
+    .hero h1 { margin-top: 0; }
+    .hero p { max-width: 720px; margin: 0 auto; line-height: 1.7; }
 
     .career-buttons {
       display: flex;
       justify-content: center;
-      gap: 2rem;
+      gap: 1rem;
       flex-wrap: wrap;
-      margin-top: 2em;
+      margin-top: 1.5em;
     }
 
     .career-buttons a {
       background-color: white;
-      color: #1976d2;
+      color: var(--career-blue);
       text-decoration: none;
       font-weight: 600;
-      padding: 0.8em 1.8em;
+      padding: 0.8em 1.5em;
       border-radius: 8px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
     }
 
     .career-buttons a:hover {
-      background-color: #1976d2;
+      background-color: var(--career-blue);
       color: white;
-      transform: translateY(-3px);
-      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transform: translateY(-2px);
     }
 
-    .interview-card, .pitch-card {
+    #cv-section {
+      background: var(--career-surface);
+      border-radius: 12px;
+      padding: 1.8em;
+      margin-bottom: 2.5em;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.07);
+    }
+
+    #cv-section h2 { text-align: center; margin-top: 0; }
+    #cv-section > p { text-align: center; color: var(--career-muted); }
+
+    .linkedin-link { text-align: center; margin-top: 1.4em; }
+    .linkedin-link a { color: #0a66c2; font-weight: 600; text-decoration: none; }
+    .linkedin-link a:hover { text-decoration: underline; }
+
+    .section-heading {
+      margin: 2.5em 0 1.2em;
+      color: var(--career-ink);
+    }
+
+    .section-heading p {
+      color: var(--career-muted);
+      max-width: 780px;
+      line-height: 1.7;
+    }
+
+    .interview-intro {
+      background: var(--career-blue-light);
+      border-left: 4px solid var(--career-blue);
+      border-radius: 8px;
+      padding: 1.2em 1.4em;
+      margin-bottom: 1.5em;
+      color: var(--career-ink);
+      line-height: 1.7;
+    }
+
+    .interview-card {
+      background: var(--career-surface);
+      border: 1px solid var(--career-border);
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(28, 54, 80, 0.07);
+      padding: clamp(1.2em, 3vw, 2em);
+      margin: 1.5em 0 2em;
+    }
+
+    .interview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1em;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--career-border);
+      padding-bottom: 1.2em;
+      margin-bottom: 1.4em;
+    }
+
+    .interview-header h3 {
+      color: var(--career-blue-dark);
+      font-size: 1.45rem;
+      margin: 0 0 0.35em;
+    }
+
+    .interview-role { color: var(--career-muted); margin: 0; line-height: 1.5; }
+
+    .interview-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--career-blue-light);
+      color: var(--career-blue-dark);
+      font-weight: 700;
+    }
+
+    .interview-card h4 {
+      color: var(--career-ink);
+      margin: 1.5em 0 0.6em;
+      font-size: 1.08rem;
+    }
+
+    .interview-card p {
+      line-height: 1.72;
+      color: #3c4855;
+      margin-top: 0.45em;
+    }
+
+    .interview-card ul {
+      padding-left: 1.25em;
+      color: #3c4855;
+      line-height: 1.75;
+      margin-top: 0.5em;
+    }
+
+    .interview-card li { padding-left: 0.2em; margin-bottom: 0.25em; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5em;
+      margin-top: 0.9em;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.35em 0.7em;
+      border-radius: 999px;
+      background: #f0f5fa;
+      color: #40566c;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .fact-grid, .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9em;
+      margin: 1em 0;
+    }
+
+    .fact, .takeaway {
+      background: #f7faff;
+      border: 1px solid #e6eef7;
+      border-radius: 10px;
+      padding: 1em;
+    }
+
+    .fact strong, .takeaway strong {
+      display: block;
+      color: var(--career-blue-dark);
+      margin-bottom: 0.35em;
+    }
+
+    .fact span, .takeaway span {
+      display: block;
+      color: #465564;
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .timeline {
+      border-left: 2px solid #c9def3;
+      margin: 1em 0 1em 0.5em;
+      padding-left: 1.2em;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin: 0 0 1em;
+      line-height: 1.6;
+      color: #3c4855;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--career-blue);
+      left: -1.57em;
+      top: 0.42em;
+    }
+
+    .reflection {
+      background: #f3f8fd;
+      border-radius: 10px;
+      padding: 1.1em 1.3em;
+      margin-top: 1.4em;
+      border-left: 4px solid #5b9bd5;
+    }
+
+    .reflection p { margin-bottom: 0; }
+
+    .comparison-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5em;
+      margin: 2em 0;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.06);
+    }
+
+    .comparison-card h3 { margin-top: 0; color: var(--career-blue-dark); }
+    .comparison-card p { color: #3c4855; line-height: 1.7; }
+
+    .pitch-card {
       background-color: white;
       border-radius: 12px;
       box-shadow: 0 6px 15px rgba(0,0,0,0.1);
       padding: 2em;
-      margin-bottom: 2.5em;
+      margin: 2.5em 0;
     }
 
-    .interview-card h2, .pitch-card h2 {
-      color: #1976d2;
-      margin-top: 0;
-    }
+    .pitch-card h2 { color: var(--career-blue); margin-top: 0; }
+    .video-container video { width: 100%; max-width: 760px; display: block; margin: 0 auto; border-radius: 8px; }
 
-    .interview-card p {
-      line-height: 1.6;
-      color: #333;
-    }
-
-    .linkedin-link {
-      text-align: center;
-      margin-top: 1.5em;
-    }
-
-    .linkedin-link a {
-      color: #0a66c2;
-      font-weight: 600;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .linkedin-link a:hover {
-      color: #004182;
+    @media (max-width: 600px) {
+      .hero { padding: 2.5em 1em; }
+      .interview-header { gap: 0.6em; }
+      .interview-number { order: -1; }
     }
   </style>
 </head>
@@ -83,77 +264,194 @@
   <h1 class="title">Guillaume de Crény</h1>
   <div class="menu-toggle">&#9776;</div>
   <nav class="navbar">
-      <li><a href="index.html">Welcome</a></li>
-      <li><a href="courses.html" >Engineering course</a></li>
-      <li class="has_undernav">
-        <a href="international.html" >International</a>
-        <ul class="undernav">
-          
-
-
-          <li><a href="international.html#pce">PCE</a></li>
-          <li><a href="international.html#spanish">Spanish</a></li>
-        </ul>
-      </li>
-      <li><a href="civic.html">Sustainability & Civic Engagement</a></li>
-      <li><a href="sport.html">Sport and other activities</a></li>
-      <li><a href="career.html" class="active">Career and Development</a></li>     
-    </nav>
+    <li><a href="index.html">Welcome</a></li>
+    <li><a href="courses.html">Engineering course</a></li>
+    <li class="has_undernav">
+      <a href="international.html">International</a>
+      <ul class="undernav">
+        <li><a href="international.html#pce">PCE</a></li>
+        <li><a href="international.html#spanish">Spanish</a></li>
+      </ul>
+    </li>
+    <li><a href="civic.html">Sustainability & Civic Engagement</a></li>
+    <li><a href="sport.html">Sport and other activities</a></li>
+    <li><a href="career.html" class="active">Career and Development</a></li>
+  </nav>
 </header>
 
 <main>
   <div class="hero">
-    <h1>Career & Development</h1>
+    <h1>Career &amp; Development</h1>
     <p>Here you will find my professional materials, experiences, and reflections about career development.</p>
   </div>
 
   <section id="cv-section">
-    <h2>Resume : "Curriculum Vitae"</h2>
-    <p style="text-align:center;">You can consult or download my CV (my summary) in both English and French.</p>
-
+    <h2>Curriculum Vitae</h2>
+    <p>You can consult or download my CV in both English and French.</p>
     <div class="career-buttons">
-      <a href="files/CV-fr.pdff" target="_blank">CV – French (temporarily unavailable) </a>
-      <a href="files/CV-en.pdf" target="_blank">CV – English</a>
+      <a href="files/CV-fr.pdff" target="_blank" rel="noopener">CV – French (temporarily unavailable)</a>
+      <a href="files/CV-en.pdf" target="_blank" rel="noopener">CV – English</a>
     </div>
-
     <div class="linkedin-link">
-      <p>💼 You can also visit my <a href="https://www.linkedin.com/in/guillaume-de-creny-7370a5387/?originalSubdomain=fr" target="_blank">LinkedIn profile</a>.</p>
+      <p>💼 You can also visit my <a href="https://www.linkedin.com/in/guillaume-de-creny-7370a5387/?originalSubdomain=fr" target="_blank" rel="noopener">LinkedIn profile</a>.</p>
     </div>
   </section>
 
-  <section id="interview" class="interview-card">
-    <h2> MyJobGlasses Interview</h2>
-    <p>
-      As part of my career exploration, I had an interview on <strong>MyJobGlasses</strong> with a professional in the engineering and data field.  
-      This experience helped me gain valuable insights into the challenges and opportunities of the industry, and refine my understanding of the skills that matter most.  
-      It was also a great opportunity to discuss professional paths, work-life balance, and advice for early-career engineers.
-    </p>
-    <h3>Interview with Jean-Louis – IT Architect</h3>
-    <p>I had the opportunity to interview Jean-Louis Moser, an experienced IT Architect with a rich and diverse career. Jean-Louis began his professional journey in the defense sector at Matra, where he developed test benches for missile testing. It was during this time that he worked with assembly code, a skill that was vital in that era. His career took an interesting turn as he moved into the field of photocomposition, working on the layout of newspapers at a time when print media was still using lead typesetting and before word processing software had emerged. He even had a brief stint in a comic book factory before moving on to new challenges.</p>
-    <p>As the computer industry evolved, word processing tools began to change the landscape of many businesses. Unfortunately, the company he was working for at the time couldn’t adapt fast enough and eventually went under. This setback led him to seek new opportunities, which he found at Capgemini in the late 1990s. There, he worked on managing IT systems, where he gained valuable insights into the varying levels of system criticality across industries. For example, he explained how organizations like INSEE could afford some downtime in their systems, but for industries like online gambling, the systems had to run seamlessly at all times to avoid catastrophic losses.</p>
-    <p>ean-Louis also served as a project manager in geomatics, where he worked on a project for the Egyptian Ministry of Agriculture. The aim of the project was to prevent urban sprawl on fertile land, and he and his team developed a solution to digitize the Egyptian land registry. He was responsible not only for the technical aspects of the project but also for training Egyptian officials and technicians, which involved traveling to Egypt to conduct training sessions.</p>
-    <p>Another key part of Jean-Louis’ career has been his work as a master of requirements gathering. In this role, he helped clients articulate their needs and constraints to create clear and well-defined specifications for tenders. His ability to bridge the gap between technical solutions and business needs has been a hallmark of his work.</p>
-    <p>Jean-Louis describes himself as "a specialist in everything and an expert in nothing." This humble description captures the essence of his career. His role as an IT Architect has allowed him to gain experience across a wide range of fields, and his work has been characterized by continuous learning and adaptation to new challenges. His career serves as a testament to the breadth of opportunities that can arise in the IT sector, as well as the importance of versatility and problem-solving skills.</p>
+  <section id="interview-section">
+    <div class="section-heading">
+      <h2>MyJobGlasses Interviews</h2>
+      <p>As part of my career exploration, I spoke with professionals working in different areas of IT. These conversations helped me discover a variety of career paths, understand the skills involved in the field, and reflect on the kind of professional I may want to become.</p>
+    </div>
+
+    <article class="interview-card" id="jean-louis">
+      <div class="interview-header">
+        <div>
+          <h3>Interview with Jean-Louis Moser</h3>
+          <p class="interview-role">IT Architect · A career shaped by versatility and continuous learning</p>
+          <div class="tag-row">
+            <span class="tag">IT architecture</span>
+            <span class="tag">Project management</span>
+            <span class="tag">Requirements analysis</span>
+          </div>
+        </div>
+        <span class="interview-number">01</span>
+      </div>
+
+      <h4>A varied professional journey</h4>
+      <p>Jean-Louis Moser has built a particularly diverse career in the IT sector. He began in the defence industry at Matra, where he developed test benches and worked with assembly language. He later moved into photocomposition, helping produce newspaper layouts, and even briefly worked in a comic-book factory.</p>
+
+      <div class="timeline">
+        <div class="timeline-item"><strong>Defence industry – Matra:</strong> development of test benches and work with assembly language.</div>
+        <div class="timeline-item"><strong>Photocomposition:</strong> involvement in newspaper production during a period of major technological change.</div>
+        <div class="timeline-item"><strong>Capgemini:</strong> work on IT systems and their different levels of criticality.</div>
+        <div class="timeline-item"><strong>Geomatics project:</strong> project management for the digitisation of the Egyptian land registry, in cooperation with the Egyptian Ministry of Agriculture.</div>
+        <div class="timeline-item"><strong>IT architecture:</strong> helping organisations express their needs and turn them into clear technical specifications.</div>
+      </div>
+
+      <h4>What stood out from his experience</h4>
+      <div class="fact-grid">
+        <div class="fact">
+          <strong>Understanding business needs</strong>
+          <span>He helps clients clarify their requirements and constraints before technical solutions are selected.</span>
+        </div>
+        <div class="fact">
+          <strong>Working across sectors</strong>
+          <span>His experience showed him that system availability does not have the same level of criticality in every industry.</span>
+        </div>
+        <div class="fact">
+          <strong>Sharing knowledge</strong>
+          <span>His work on the Egyptian project also involved training local officials and technicians.</span>
+        </div>
+      </div>
+
+      <p>Jean-Louis describes himself as <em>“a specialist in everything and an expert in nothing.”</em> This expression reflects the broad range of subjects he has encountered throughout his career. His experience illustrates how an IT professional can move between technical work, project management, communication and consulting.</p>
+
+      <div class="reflection">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>An IT career does not have to follow a straight line: new opportunities can lead to very different roles.</li>
+          <li>Understanding users and business requirements is just as important as technical knowledge.</li>
+          <li>Versatility, curiosity and the ability to adapt are valuable assets in a changing industry.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="interview-card" id="christophe">
+      <div class="interview-header">
+        <div>
+          <h3>Interview with Christophe</h3>
+          <p class="interview-role">Information Systems Urban Planner · Ministry of the Interior (SGAMI Sud)</p>
+          <div class="tag-row">
+            <span class="tag">IT infrastructure</span>
+            <span class="tag">Open-source software</span>
+            <span class="tag">Strategy &amp; management</span>
+          </div>
+        </div>
+        <span class="interview-number">02</span>
+      </div>
+
+      <h4>A career built through different IT roles</h4>
+      <p>Christophe joined the French civil service after passing an interministerial competitive examination. This was followed by 18 months of training at a Regional Institute of Administration (IRA). Since then, his career has evolved through several technical and organisational roles.</p>
+
+      <div class="timeline">
+        <div class="timeline-item"><strong>Developer:</strong> his first professional experience in IT.</div>
+        <div class="timeline-item"><strong>System administrator:</strong> working more closely with IT systems and infrastructure.</div>
+        <div class="timeline-item"><strong>Virtualisation:</strong> developing expertise in the organisation and optimisation of IT resources.</div>
+        <div class="timeline-item"><strong>Information Systems Urban Planner:</strong> contributing to the long-term modernisation and organisation of IT infrastructure.</div>
+      </div>
+
+      <h4>What does his role involve?</h4>
+      <p>Christophe works on the modernisation of the Ministry of the Interior's information systems. His role is to help define what the IT environment should look like in the medium term, generally over a period of around five years. This involves anticipating future needs, making equipment more consistent and ensuring that infrastructure can support the applications used by staff in prefectures and police stations.</p>
+
+      <div class="fact-grid">
+        <div class="fact">
+          <strong>Planning ahead</strong>
+          <span>Defining a target vision for IT infrastructure and anticipating hardware and software needs.</span>
+        </div>
+        <div class="fact">
+          <strong>Modernising infrastructure</strong>
+          <span>Coordinating infrastructure upgrades, virtualisation and backup solutions.</span>
+        </div>
+        <div class="fact">
+          <strong>Supporting users</strong>
+          <span>Making sure staff can use their professional applications without having to worry about the infrastructure behind them.</span>
+        </div>
+      </div>
+
+      <h4>Open source and technological independence</h4>
+      <p>One of the strongest themes of the interview was Christophe's preference for open-source solutions and, where possible, developing expertise in-house rather than relying entirely on external providers. This approach can help limit dependence on software vendors, control public spending and retain greater freedom when adapting systems to an organisation's needs.</p>
+      <p>He mentioned technologies and solutions such as Linux, Unix, Proxmox, XCP-ng, VMware and Proxmox Backup Server (PBS). He also described his involvement in a project to create a zonal data centre, launched in 2011 despite an uncertain budget. The experience gained through this project later contributed to infrastructure modernisation work for prefectures and police stations.</p>
+
+      <h4>Technical expertise and management</h4>
+      <p>As he moved into more senior positions, Christophe's work became less focused on hands-on technical tasks and more focused on project management and team coordination. He now has to assign work according to each person's skills, monitor projects, organise staff availability and respond to users' needs. He also makes a point of keeping up with technical developments so that he can understand the work carried out by his teams.</p>
+
+      <div class="fact-grid">
+        <div class="fact">
+          <strong>Project coordination</strong>
+          <span>Assigning tasks, monitoring progress and encouraging people to work in pairs so that knowledge is shared.</span>
+        </div>
+        <div class="fact">
+          <strong>People management</strong>
+          <span>Coordinating workloads and making sure the team can handle unexpected situations.</span>
+        </div>
+        <div class="fact">
+          <strong>Communication</strong>
+          <span>Explaining changes, supporting users and making technical subjects understandable.</span>
+        </div>
+      </div>
+
+      <div class="reflection">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>IT professionals can move from hands-on technical roles towards strategic, organisational and managerial responsibilities.</li>
+          <li>Technology choices have financial and strategic consequences, especially in large public organisations.</li>
+          <li>Continuous learning is essential: keeping up with technological developments requires curiosity, time and personal investment.</li>
+          <li>English, communication and the ability to work with others are important alongside technical skills.</li>
+        </ul>
+      </div>
+    </article>
+
+    <section class="comparison-card" aria-labelledby="reflection-heading">
+      <h3 id="reflection-heading">What I learned from these two interviews</h3>
+      <p>These two conversations gave me a broader view of the opportunities available in the IT sector. Jean-Louis's experience highlighted the value of versatility and the ability to understand different business environments. Christophe's career showed me how a technical background can lead to responsibilities involving infrastructure strategy, project coordination and management.</p>
+      <p>Both interviews made me realise that a first job does not define an entire career. It is possible to develop new skills, move into different areas and gradually take on new responsibilities. They also reinforced the importance of curiosity, communication and continuous learning in a field that is constantly evolving.</p>
+    </section>
   </section>
 
   <section id="pitch" class="pitch-card">
     <h2>Elevator Pitch</h2>
-    <p>
-      <!-- If there's a problem in video play <a href="https://www.youtube.com/watch?v=n-Ls-0e5Eug">click there</a> -->
-    </p>
     <div class="video-container">
-        <video controls>
+      <video controls>
         <source src="files/elevator.mp444" type="video/mp4">
         Your browser does not support the video tag.
-        </video>
+      </video>
     </div>
   </section>
-
 </main>
 
 <footer>
-  <p>&copy; 2025 Guillaume de Crény</p>
-  <p>The only cookies use by this website are those the developper ate while coding it</p>
+  <p>&copy; 2026 Guillaume de Crény</p>
+  <p>The only cookies used by this website are the ones the developer ate while coding it.</p>
 </footer>
 
 <script>

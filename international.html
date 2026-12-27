@@ -1,26 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>International Experience</title>
+  <title>International Mobility</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
-    /* Défilement fluide pour les ancres */
-    html {
-      scroll-behavior: smooth;
-    }
 
-    /* Marges adaptées pour le header sticky */
-    section {
-      scroll-margin-top: 120px;
-    }
+    /* ================= HERO ================= */
 
-    /* Style spécifique pour cette page (optionnel) */
     .hero {
-      text-align: left;
-      padding: 4em 1em;
-      background: linear-gradient(135deg, #1976d2, #63a4ff);
+      text-align: center;
+      padding: 4em 1.5em;
+      background: linear-gradient(135deg, #0d47a1, #42a5f5);
       color: white;
       border-radius: 12px;
       margin-bottom: 3em;
@@ -29,143 +23,697 @@
 
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      text-align: center;
       font-size: 3.5rem;
       margin-bottom: 0.5em;
     }
 
     .hero p {
       font-size: 1.1rem;
-      max-width: 700px;
-      margin: 0 auto;
+      max-width: 750px;
+      margin: auto;
+      line-height: 1.7;
     }
+
+    /* ================= INTRODUCTION ================= */
+
+    .mobility-intro {
+      background: #f7faff;
+      padding: 2em;
+      border-radius: 12px;
+      margin-bottom: 2em;
+      line-height: 1.7;
+      border-left: 5px solid #1976d2;
+    }
+
+    .mobility-intro h3 {
+      color: #0d47a1;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+    }
+
+    /* ================= CANADA SECTION ================= */
+
+    .canada-container {
+      display: flex;
+      align-items: center;
+      gap: 2em;
+      flex-wrap: wrap;
+      margin-top: 1.5em;
+    }
+
+    .canada-photo {
+      flex: 1 1 280px;
+      max-width: 350px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .canada-text {
+      flex: 2 1 350px;
+      background: #f7faff;
+      padding: 1.5em;
+      border-radius: 12px;
+      line-height: 1.7;
+    }
+
+    /* ================= UNIVERSITY CARDS ================= */
+
+    .universities-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      justify-content: center;
+      margin-top: 2em;
+    }
+
+    .university-card {
+      flex: 1 1 280px;
+      max-width: 340px;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-top: 5px solid #1976d2;
+    }
+
+    .university-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    .university-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .university-content {
+      padding: 1.5em;
+    }
+
+    .university-content h3 {
+      color: #0d47a1;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.4em;
+    }
+
+    .university-location {
+      color: #1976d2;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 1em;
+    }
+
+    .university-content p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .choice-number {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #0d47a1;
+      font-weight: 700;
+      padding: 0.35em 0.8em;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 0.8em;
+    }
+
+    /* ================= PLAN B ================= */
+
+    .planb-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 2em;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    .planb-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      justify-content: center;
+    }
+
+    .planb-card {
+      flex: 1 1 300px;
+      max-width: 420px;
+      background: #f7faff;
+      padding: 2em;
+      border-radius: 14px;
+      border-left: 5px solid #42a5f5;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .planb-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .planb-card h3 {
+      color: #0d47a1;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+    }
+
+    .planb-card p {
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .planb-universities {
+      margin-top: 1em;
+      padding: 1em;
+      background: white;
+      border-radius: 10px;
+      color: #0d47a1;
+      font-weight: 600;
+    }
+
+    /* ================= CONCLUSION ================= */
+
+    .mobility-conclusion {
+      text-align: center;
+      background: linear-gradient(135deg, #e3f2fd, #f7faff);
+      padding: 2.5em;
+      border-radius: 12px;
+      margin-top: 2em;
+    }
+
+    .mobility-conclusion h2 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .mobility-conclusion p {
+      max-width: 750px;
+      margin: 1em auto;
+      line-height: 1.7;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 768px) {
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .universities-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .university-card {
+        width: 100%;
+        max-width: 450px;
+      }
+
+      .canada-container {
+        flex-direction: column;
+      }
+
+      .canada-photo {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .planb-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .planb-card {
+        width: 100%;
+        max-width: 450px;
+      }
+
+    }
+
   </style>
+
 </head>
+
 <body>
 
-  <!-- ===== HEADER COMMUN ===== -->
-  <header>
+<!-- ================= HEADER ================= -->
+
+<header>
+
   <h1 class="title">Guillaume de Crény</h1>
+
   <div class="menu-toggle">&#9776;</div>
+
   <nav class="navbar">
-      <li><a href="index.html">Welcome</a></li>
-      <li><a href="courses.html" >Engineering course</a></li>
-      <li class="has_undernav">
-        <a href="international.html" class="active">International</a>
-        <ul class="undernav">
-          
 
+    <li><a href="index.html">Welcome</a></li>
 
-          <li><a href="international.html#pce">PCE</a></li>
-          <li><a href="international.html#spanish">Spanish</a></li>
-        </ul>
-      </li>
-      <li><a href="civic.html">Sustainability & Civic Engagement</a></li>
-      <li><a href="sport.html">Sport and other activities</a></li>
-      <li><a href="career.html">Career and Development</a></li>     
-    </nav>
+    <li><a href="courses.html">Engineering course</a></li>
+
+    <li><a href="international.html" class="active">International</a></li>
+
+    <li><a href="civic.html">Sustainability & Civic Engagement</a></li>
+
+    <li><a href="sport.html">Sport and other activities</a></li>
+
+    <li><a href="career.html">Career and Development</a></li>
+
+  </nav>
+
 </header>
-  <!-- ===== CONTENU PRINCIPAL ===== -->
-  <main>
-    <div class="hero">
-      <h1>International</h1>
-      <p>During an engineering degree we have to spend 17 weeks abroad, an exceptional opportunity not to miss!</p>
-      <p>On this page, you will discover three international mobility projects.</p>
-    </div>
-
-    <section id="internationalday">
-     <h2>International Day at ENSEEIHT</h2>
-      <div class="international-container">
-      <img src="files/affichejint.png" alt="International Day Poster" class="international-photo">
-      <div class="international-text">
-      <p>
-        During the International Day at ENSEEIHT, I had the chance to meet students who shared their experiences abroad.  
-        It was a really inspiring event that allowed me to discover many mobility opportunities and hear about life in different countries.  
-        These discussions motivated me to plan my own international project and gave me valuable insights into what studying and working abroad can truly be like.
-      </p>
-      </div>
-      </div>
-    </section>
 
 
-    <section id="mobility-projects">
-  <h2>My Mobility Projects</h2>
-  <div class="mobility-container">
+<!-- ================= MAIN ================= -->
 
-    <div class="mobility-card">
-      <img src="spain.jpg" alt="Spain" class="mobility-img">
-      <h3>Spain</h3>
-      <p>
-        More informations will come here later but you can already have a look to my elevator pitch to learn more about this project.
-      </p>
-      <a href="#" class="mobility-link">Read more</a>
-    </div>
+<main>
 
-    <div class="mobility-card">
-      <img src="australia.jpg" alt="Australia" class="mobility-img">
-      <h3>Australia</h3>
-      <p>
-        More informations will come here later but you can already have a look to my elevator pitch to learn more about this project.
-      </p>
-      <a href="#" class="mobility-link">See project</a>
-    </div>
 
-    <div class="mobility-card">
-      <img src="sweden.jpg" alt="Sweden" class="mobility-img">
-      <h3>Sweden</h3>
-      <p>
-        More informations will come here later but you can already have a look to my elevator pitch to learn more about this project.
-      </p>
-      <a href="#" class="mobility-link">Discover more</a>
-    </div>
+  <!-- HERO -->
+
+  <div class="hero">
+
+    <h1>International Mobility</h1>
+
+    <p>
+      17 weeks abroad, a new academic environment,
+      a different culture and an opportunity to explore
+      new horizons both personally and professionally.
+    </p>
 
   </div>
-</section>
 
 
-    <!-- Section PCE -->
+  <!-- INTRODUCTION -->
+
+  <section>
+
+    <h2>🌍 My International Mobility Project</h2>
+
+    <div class="mobility-intro">
+
+      <h3>A 17-week journey abroad</h3>
+
+      <p>
+        As part of my engineering degree, I am required to complete
+        an international mobility period lasting <strong>17 weeks</strong>.
+        I see this as a unique opportunity to discover a new academic
+        environment, experience another culture and make the most
+        of everything this experience has to offer.
+      </p>
+
+      <p>
+        My first choice is Canada, and more specifically Quebec.
+        I have already visited this province several times as a tourist,
+        as part of my family lives there. However, studying in Canada
+        would be an entirely different experience: a much deeper
+        immersion into local culture, alongside Canadian students,
+        and the opportunity to benefit from a high-quality education
+        known for its practical approach to engineering.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHY CANADA -->
+
+  <section id="why-canada">
+
+    <h2>🍁 Why Canada?</h2>
+
+    <div class="canada-container">
+
+      <!-- Replace with your own picture -->
+
+      <img src="international/canada-main.jpg"
+           alt="Canadian landscape"
+           class="canada-photo">
+
+      <div class="canada-text">
+
+        <p>
+          Canada combines vast natural landscapes with vibrant,
+          modern cities hosting major technology and innovation hubs.
+          This contrast is particularly appealing to me.
+        </p>
+
+        <p>
+          Quebec is also a fascinating place because of its cultural
+          diversity and multicultural environment. I am particularly
+          enthusiastic about discovering different backgrounds
+          and perspectives.
+        </p>
+
+        <p>
+          The widespread use of both French and English in Quebec
+          is another major advantage for my future professional career,
+          where English will undoubtedly play an important role.
+          Being immersed in this bilingual environment would be
+          a great opportunity to improve my language skills.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- UNIVERSITY CHOICES -->
+
+  <section id="university-choices">
+
+    <h2>🎓 My Three University Choices</h2>
+
+    <p style="text-align:center; max-width:800px; margin:1em auto; line-height:1.6;">
+
+      To make this project happen, I applied to three partner
+      universities in Quebec through Toulouse-INP.
+      Each institution offers a very different environment
+      and a unique experience.
+
+    </p>
+
+
+    <div class="universities-container">
+
+
+      <!-- CHOICE 1 : ETS -->
+
+      <div class="university-card">
+
+        <img src="international/ets.jpg"
+             alt="ÉTS Montréal campus"
+             class="university-img">
+
+        <div class="university-content">
+
+          <span class="choice-number">First choice</span>
+
+          <h3>ÉTS Montréal</h3>
+
+          <p class="university-location">
+            📍 Montréal, Quebec
+          </p>
+
+          <p>
+            ÉTS Montréal particularly appeals to me because
+            its environment seems quite close to that of a
+            French engineering school, while being located
+            in the heart of a major Quebec metropolis.
+          </p>
+
+          <p>
+            It would offer an opportunity to experience
+            engineering studies in a different cultural
+            and professional environment, while enjoying
+            everything a dynamic city like Montréal has to offer.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- CHOICE 2 : LAVAL -->
+
+      <div class="university-card">
+
+        <img src="international/ulaval.jpg"
+             alt="Université Laval campus"
+             class="university-img">
+
+        <div class="university-content">
+
+          <span class="choice-number">Second choice</span>
+
+          <h3>Université Laval</h3>
+
+          <p class="university-location">
+            📍 Quebec City, Quebec
+          </p>
+
+          <p>
+            The "Université Laval" attracts me with its large,
+            American-style university campus.
+          </p>
+
+          <p>
+            It reminds me of my good memories at Paul Sabatier 
+            University in Toulouse, with its vast campus
+            that comes alive day and night through student
+            activities and sporting competitions.
+          </p>
+
+          <p>
+            I would particularly enjoy discovering this
+            university lifestyle and becoming part of
+            such an active student community.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- CHOICE 3 : UQAC -->
+
+      <div class="university-card">
+
+        <img src="international/uqac.jpg"
+             alt="UQAC campus and surrounding landscape"
+             class="university-img">
+
+        <div class="university-content">
+
+          <span class="choice-number">Third choice</span>
+
+          <h3>UQAC</h3>
+
+          <p class="university-location">
+            📍 Chicoutimi, Quebec
+          </p>
+
+          <p>
+            The Université du Québec à Chicoutimi stands
+            out because of its geographical location.
+            Unlike the other two universities, it is
+            situated far away from major cities.
+          </p>
+
+          <p>
+            This would provide almost immediate access
+            to nature and to the spectacular landscapes
+            Canada has to offer.
+          </p>
+
+          <p>
+            I find the idea of combining university life
+            with such a close connection to nature
+            particularly exciting.
+          </p>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+  <!-- PLAN B -->
+
+  <section id="plan-b">
+
+    <h2>✈️ An Alternative Plan – Looking Beyond Canada</h2>
+
+    <p class="planb-intro">
+
+      Although Canada is my preferred destination,
+      I have also considered alternative possibilities
+      in case my three applications are unsuccessful.
+      I remain very enthusiastic about the idea of
+      studying abroad, wherever the opportunity may arise.
+
+    </p>
+
+
+    <div class="planb-container">
+
+
+      <!-- ASIA -->
+
+      <div class="planb-card">
+
+        <h3>🌏 Asia – Taiwan or Vietnam</h3>
+
+        <p>
+          Another possibility would be to complete my mobility
+          in an Asian country, particularly Taiwan or Vietnam.
+        </p>
+
+        <p>
+          Both countries are important players in the field
+          of new technologies. Studying there would allow me
+          to discover different academic and cultural
+          environments while gaining a new perspective
+          on technological innovation.
+        </p>
+
+      </div>
+
+
+      <!-- ITALY -->
+
+      <div class="planb-card">
+
+        <h3>🇮🇹 Italy</h3>
+
+        <p>
+          Italy is another destination that genuinely
+          excites me.
+        </p>
+
+        <p>
+          Closer to France, both geographically and culturally,
+          Italy is internationally recognised for its excellence
+          in many industrial fields.
+        </p>
+
+        <p>
+          I am convinced I would enjoy living and studying there.
+          A semester abroad in Italy would therefore be a very
+          appealing alternative.
+        </p>
+
+        <div class="planb-universities">
+
+          Universities I am considering:
+
+          <ul>
+            <li>University of Padua</li>
+            <li>Polytechnic University of Turin</li>
+            <li>University of Bologna</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+  <!-- CONCLUSION -->
+
+  <section class="mobility-conclusion">
+
+    <h2>🚀 Beyond an Academic Exchange</h2>
+
+    <p>
+      Beyond the academic experience itself, I see this mobility
+      as an opportunity to become more independent, adapt to
+      a different environment, meet people from diverse backgrounds
+      and discover new ways of thinking.
+    </p>
+
+    <p>
+      Wherever I eventually go, I want to make these 17 weeks
+      a meaningful experience that will contribute to both
+      my personal development and my future career as an engineer.
+    </p>
+
+  </section>
+
+  <!-- Section PCE -->
     <section id="pce">
       <h2>PCE (Professional Communication in English)</h2>
       <p>
-        This is my dedicated English language course, focused on developing professional communication skills, presentation techniques, and intercultural collaboration. It prepares me to confidently interact in international academic and professional environments.
+        This is my dedicated English language course, focused on developing professional communication skills and presentation techniques. 
+        It prepares me to confidently interact in international academic and professional environments.<br>
+
+        Last year we had some projects like telling an anecdote to the class or presenting a news to a group.<br>
+        This year, we're learning to hold debates modeled on those conducted by the Oxford Union.
       </p>
     </section>
 
     <!-- Section Spanish -->
     <section id="spanish">
-      <h2>Spanish Learning & Practice</h2>
+      <h2>Interculturality @ N7 : Spanish Learning 🇪🇸 </h2>
       <p>
-        In parallel, I study Spanish as a second language, enhancing my communication abilities and cultural understanding. This will be particularly useful for my upcoming mobility project in a Spanish-speaking country.
+        In parallel, I study Spanish as a second language, enhancing my communication abilities and cultural understanding.<br>
+        Although it is no longer my priority to achieve a mobility project in a Spanish-speaking country, these Spanish courses
+        offer an other opportunity to develop my sensitivity to a foreign culture. <br>
+
+        During the year 2025-2026, in addition to the traditionnal grammar/conjugation course we've done a lot of projects 
+        including : Realising a mini-television-news-broadcast, doing a video-exchange with students from the university Uninorte in Baranquilla.
+        What's more, by groups, we presented universities from different spanish speaking countries and we had the opportunity to interview a student
+        from the university we presented who came to N7 for an exchange. Thanks to that, we learnt a lot about the difficulties she had to face when
+        arriving in France, the cultural shock and a lot of things which are good to know when going abroad for studies.
+        For this last project, we made 3/4 video that we sent our correspondants abroad before meeting them via video-call.
       </p>
     </section>
+</main>
 
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <p>&copy; 2025 Guillaume de Crény</p>
-    <p>The only cookies use by this website are those the developper ate while coding it</p>
-  </footer>
 
-  <!-- ===== JS COMMUN ===== -->
-  <script>
-    // Sticky header compact
-    window.addEventListener('scroll', function() {
-      const header = document.querySelector('header');
-      if(window.scrollY > 50){
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
+<!-- ================= FOOTER ================= -->
 
-    // Menu burger mobile
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.navbar');
-    toggle.addEventListener('click', () => {
-      nav.classList.toggle('active');
-      document.body.classList.toggle('no-scroll');
-    });
-  </script>
+<footer>
+
+  <p>&copy; 2026 Guillaume de Crény</p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+  // Sticky header
+
+  window.addEventListener('scroll', function() {
+
+    const header = document.querySelector('header');
+
+    if(window.scrollY > 50) {
+      header.classList.add('scrolled');
+    }
+
+    else {
+      header.classList.remove('scrolled');
+    }
+
+  });
+
+
+  // Mobile burger menu
+
+  const toggle = document.querySelector('.menu-toggle');
+
+  const nav = document.querySelector('.navbar');
+
+  toggle.addEventListener('click', () => {
+
+    nav.classList.toggle('active');
+
+    document.body.classList.toggle('no-scroll');
+
+  });
+
+</script>
+
 
 </body>
 </html>
-
