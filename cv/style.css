@@ -1,0 +1,145 @@
+/* =========================================================
+   STYLE DU CV : tout le design est ici, le contenu est dans cv.html
+   ========================================================= */
+
+/* 1. Les couleurs : change-les ici, tout le CV suit */
+:root {
+  --navy:  #0f2a4a;  /* bandeau d'en-tête */
+  --blue:  #2563eb;  /* couleur principale */
+  --teal:  #0d9488;  /* couleur secondaire (projets) */
+  --amber: #d97706;  /* petite touche chaude (langues, intérêts) */
+  --ink:   #1e293b;  /* texte courant */
+  --muted: #64748b;  /* dates, lieux, infos secondaires */
+  --tint:  #eff6ff;  /* fond bleu très clair de la colonne latérale */
+}
+
+/* 2. Page A4 sans marge : le bandeau pourra toucher les bords.
+      Les marges internes sont gérées plus bas avec "padding". */
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  /* Garde les couleurs de fond à l'impression / en PDF */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.4;
+  color: var(--ink);
+  background: #cbd5e1;          /* gris autour de la feuille à l'écran */
+}
+
+/* 3. La "feuille" A4 */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 10mm auto;            /* centrée à l'écran */
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 4. En-tête : bandeau bleu foncé */
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 12mm 14mm 9mm;
+  border-bottom: 3mm solid var(--blue);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8mm;
+}
+.photo {
+  width: 40mm;
+  height: 40mm;
+  flex-shrink: 0;                  /* la photo ne se rétrécit jamais */
+  border-radius: 50%;              /* cercle ; mets 3mm pour un carré arrondi */
+  object-fit: cover;               /* recadre sans déformer */
+  border: 1.2mm solid var(--blue);
+}
+.header h1 { font-size: 26pt; font-weight: 700; letter-spacing: 0.3pt; }
+.header .title { font-size: 12.5pt; color: #93c5fd; margin-top: 1mm; }
+.contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm 6mm;
+  margin-top: 5mm;
+  font-size: 9.5pt;
+}
+.contact a { color: white; text-decoration: none; }
+
+/* 5. Corps : colonne principale + colonne latérale (grid) */
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 58mm;   /* principale | latérale */
+}
+.main { padding: 8mm 8mm 10mm 14mm; }
+.side { padding: 8mm 12mm 10mm 8mm; background: var(--tint); }
+
+/* 6. Titres de section : chaque section a sa couleur via --accent */
+section { margin-bottom: 6mm; --accent: var(--blue); }
+section.teal  { --accent: var(--teal); }
+section.amber { --accent: var(--amber); }
+
+h2 {
+  font-size: 12.5pt;
+  color: var(--accent);
+  border-bottom: 1.5pt solid var(--accent);
+  padding-bottom: 1mm;
+  margin-bottom: 3mm;
+}
+
+/* Paragraphe de profil : un filet bleu à gauche le distingue du reste */
+.profile p {
+  border-left: 2.5pt solid var(--accent);
+  padding-left: 4mm;
+  line-height: 1.5;
+  text-wrap: pretty;   /* évite les mots seuls en fin de paragraphe */
+}
+
+/* 7. Une entrée (expérience, formation, projet) */
+.entry { margin-bottom: 4mm; break-inside: avoid; }  /* évite de couper une entrée */
+.entry-head {
+  display: flex;                    /* flexbox : titre à gauche, date à droite */
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+}
+.entry h3 { font-size: 10.5pt; font-weight: 700; }
+.date { font-size: 9pt; color: var(--muted); white-space: nowrap; }
+.place { color: var(--muted); font-size: 9.5pt; font-style: italic; }
+.entry ul { margin: 1.5mm 0 0 4.5mm; }
+.entry li { margin-bottom: 0.8mm; }
+.entry li::marker { color: var(--accent); }
+
+/* 8. Colonne latérale */
+.side h2 { font-size: 11.5pt; }
+.side ul { list-style: none; }
+.side li { margin-bottom: 1.2mm; }
+.side .group { font-weight: 700; font-size: 9.5pt; margin: 2.5mm 0 1mm; }
+
+/* Pastilles de compétences */
+.tags { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+.tags span {
+  background: white;
+  border: 0.75pt solid var(--accent);
+  color: var(--accent);
+  border-radius: 2mm;
+  padding: 0.4mm 2.2mm;
+  font-size: 9pt;
+}
+
+a { color: var(--blue); }
+
+/* 9. À l'impression / en PDF : on enlève le fond gris et la marge de l'écran */
+@media print {
+  body { background: none; }
+  .page { margin: 0; height: 297mm; overflow: hidden; }
+}
